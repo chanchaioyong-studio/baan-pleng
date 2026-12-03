@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>บ้านเพลง — เปิดเพลง</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0c13">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="บ้านเพลง">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/host.css">
+</head>
+<body class="host-page">
+<div class="host" id="host">
+  <main class="stage">
+    <div class="player-wrap" id="playerWrap">
+      <div id="player"></div>
+      <div class="idle" id="idle"></div>
+      <button class="tap hidden" id="tap" type="button"><span class="tap-in"></span></button>
+      <div class="floaters" id="floaters"></div>
+      <div class="shout hidden" id="shout"></div>
+    </div>
+    <div class="np card" id="np"></div>
+    <div class="hint-bar hidden" id="hint"></div>
+  </main>
+  <aside class="side">
+    <section class="join card" id="join"></section>
+    <section class="queue card">
+      <header class="qhead" id="qhead"></header>
+      <div class="qsearch hidden" id="qsearch"></div>
+      <div class="qlist" id="qlist"></div>
+    </section>
+  </aside>
+</div>
+<script src="/vendor/qrcode.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/host.js"></script>
+</body>
+</html>

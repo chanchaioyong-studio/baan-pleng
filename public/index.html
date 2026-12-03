@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>บ้านเพลง — ขอเพลง</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#0d0c13">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="บ้านเพลง">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/guest.css">
+</head>
+<body class="guest-page">
+<div id="app">
+  <header class="top">
+    <div class="brand"><span class="logo" id="logo"></span><span>บ้านเพลง</span><span class="room-chip hidden" id="roomCode"></span></div>
+    <div class="top-right">
+      <span class="online"><i class="live-dot" id="conn"></i><span id="onlineCount">1</span> คนในห้อง</span>
+      <button class="chip" id="nickBtn" type="button"></button>
+    </div>
+  </header>
+
+  <section class="now card" id="now"></section>
+  <div class="react-bar" id="reactBar"></div>
+
+  <main class="panes">
+    <section id="pane-search" class="pane">
+      <form class="searchbox" id="searchForm" autocomplete="off">
+        <span id="searchIcon"></span>
+        <input id="q" class="search-input" type="search" inputmode="search" enterkeyhint="search" placeholder="ค้นหาเพลง หรือวางลิงก์ YouTube" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button class="go" type="submit">ค้นหา</button>
+      </form>
+      <div id="recent" class="recent"></div>
+      <div id="results" class="results"></div>
+    </section>
+    <section id="pane-queue" class="pane hidden"></section>
+    <section id="pane-history" class="pane hidden"></section>
+  </main>
+</div>
+
+<nav class="tabbar" id="tabbar"></nav>
+
+<script src="/js/common.js"></script>
+<script src="/js/guest.js"></script>
+</body>
+</html>

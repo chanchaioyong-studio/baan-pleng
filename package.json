@@ -1,0 +1,17 @@
+{
+  "name": "yong-jam",
+  "version": "2.0.0",
+  "description": "บ้านเพลง (Yong Jam) — ปาร์ตี้ต่อคิวเพลงในบ้าน สแกน QR แล้วขอเพลงจากมือถือ ไม่ต้องใช้ไลบรารีเสริม",
+  "main": "server.js",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "start:open": "node server.js --open",
+    "test": "node test/smoke.mjs && node test/online.mjs",
+    "start:online": "PUBLIC_MODE=1 node server.js"
+  }
+}

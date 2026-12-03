@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>บ้านเพลง — ปาร์ตี้ต่อคิวเพลง สแกน QR ขอเพลง</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="สร้างห้องเปิดเพลง ให้เพื่อนสแกน QR แล้วขอเพลงจาก YouTube เข้าคิวเดียวกัน ไม่ต้องโหลดแอป">
+<meta name="theme-color" content="#0d0c13">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="บ้านเพลง">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/home.css">
+</head>
+<body class="home-page">
+<main class="wrap" id="app">
+  <header class="hero">
+    <div class="logo-big"><img src="/icon.svg" alt="" width="72" height="72"></div>
+    <h1>บ้านเพลง</h1>
+    <p>เปิดเพลงจาก YouTube ให้เพื่อนสแกน QR แล้วขอเพลงเข้าคิวเดียวกัน<br>ไม่ต้องโหลดแอป ไม่ต้องสมัคร</p>
+  </header>
+
+  <section class="card block">
+    <h2>🔊 เป็นคนเปิดเพลง</h2>
+    <p class="muted">มือถือ แท็บเล็ต หรือคอมที่ต่อลำโพงอยู่ กดสร้างห้องแล้วได้ QR ทันที</p>
+    <details class="pin-box">
+      <summary>ตั้ง PIN ไว้ย้ายไปคุมจากเครื่องอื่น (ไม่บังคับ)</summary>
+      <input id="pin" class="text-input" type="password" inputmode="numeric" maxlength="12" placeholder="ตัวเลข 4–12 หลัก" autocomplete="off">
+    </details>
+    <button id="create" class="btn primary big" type="button">สร้างห้องเปิดเพลง</button>
+    <div id="mine" class="mine"></div>
+  </section>
+
+  <section class="card block">
+    <h2>🎤 เข้าห้องเพื่อนเพื่อขอเพลง</h2>
+    <form id="join" class="join-row" autocomplete="off">
+      <input id="code" class="text-input code-input" maxlength="8" placeholder="รหัสห้อง" autocapitalize="characters" spellcheck="false" aria-label="รหัสห้อง">
+      <button class="btn big" type="submit">เข้าห้อง</button>
+    </form>
+    <p class="muted small">หรือสแกน QR บนจอของเพื่อนด้วยกล้องมือถือได้เลย</p>
+  </section>
+
+  <section class="steps">
+    <div><b>1</b>สร้างห้อง บนเครื่องที่ต่อลำโพง</div>
+    <div><b>2</b>เพื่อนสแกน QR / เปิดลิงก์</div>
+    <div><b>3</b>ค้นหาเพลง กด + เข้าคิว</div>
+  </section>
+  <footer class="muted small foot">ใช้ฟังกันเองในกลุ่มเพื่อน · เล่นผ่านตัวเล่นทางการของ YouTube · ห้องที่ไม่มีคนใช้จะถูกลบอัตโนมัติ</footer>
+</main>
+<script src="/js/common.js"></script>
+<script src="/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+.home-page { padding: calc(18px + var(--safe-t)) 16px calc(24px + var(--safe-b)); }
+.wrap { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.hero { text-align: center; padding: 14px 0 6px; }
+.logo-big img { border-radius: 20px; box-shadow: 0 14px 40px rgba(255, 70, 110, .35); }
+.hero h1 { margin: 12px 0 4px; font-size: 32px; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p { margin: 0; color: #cfcbe6; }
+.block { padding: 18px; }
+.block h2 { margin: 0 0 4px; font-size: 18px; }
+.block p { margin: 0 0 12px; }
+.small { font-size: 12.5px; }
+.btn.big { min-height: 52px; font-size: 16px; width: 100%; border-radius: 16px; }
+.pin-box { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; }
+.pin-box summary { cursor: pointer; padding: 4px 0; }
+.pin-box input { margin-top: 8px; }
+.join-row { display: flex; gap: 10px; }
+.join-row .btn.big { width: 120px; flex: none; }
+.code-input { text-transform: uppercase; letter-spacing: 6px; text-align: center; font-weight: 600; font-size: 20px; height: 52px; }
+.code-input::placeholder { letter-spacing: 1px; font-weight: 400; font-size: 16px; }
+.mine { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.mine a { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-radius: 14px; background: var(--surface2); border: 1px solid var(--line); color: var(--text); text-decoration: none; }
+.mine a b { letter-spacing: 2px; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.steps div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 10px; font-size: 12.5px; color: #cfcbe6; text-align: center; }
+.steps b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--grad); color: #fff; margin: 0 auto 6px; }
+.foot { text-align: center; margin-top: 6px; }

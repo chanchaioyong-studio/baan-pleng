@@ -1,0 +1,20 @@
+# Render Blueprint — กด "New → Blueprint" แล้วเลือก repo นี้ (หรือใช้ลิงก์ https://render.com/deploy?repo=<URL ของ repo>)
+services:
+  - type: web
+    name: baan-pleng
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PUBLIC_MODE
+        value: "1"
+      - key: NODE_VERSION
+        value: "22"
+      - key: ROOM_TTL_HOURS
+        value: "12"
+      - key: YOUTUBE_API_KEY   # ไม่บังคับ: ใส่ในหน้า Environment ของ Render ถ้าการค้นหาจาก cloud ถูกบล็อกบ่อย
+        sync: false
