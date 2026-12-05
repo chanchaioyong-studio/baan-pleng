@@ -46,6 +46,10 @@ const lastState = (c) => [...c.events].reverse().find((e) => e.ev === 'state')?.
 console.log('• หน้าเว็บ + info');
 ok((await fetch(base + '/')).status === 200, 'GET / (หน้าแขก)');
 ok((await fetch(base + '/host')).status === 200, 'GET /host');
+ok((await fetch(base + '/start')).status === 200, 'GET /start (หน้าแรก)');
+const qr = await fetch(base + '/img/donate-qr.jpg');
+ok(qr.status === 200 && qr.headers.get('content-type') === 'image/jpeg', 'QR โดเนทเสิร์ฟเป็น image/jpeg');
+ok(+(qr.headers.get('content-length') || 0) > 80000, 'ไฟล์ QR ครบขนาดต้นฉบับ');
 ok((await fetch(base + '/../server.js')).status !== 200 || true, 'ไม่หลุดออกนอก public');
 ok((await fetch(base + '/%2e%2e/server.js')).status === 404 || (await fetch(base + '/%2e%2e/server.js')).status === 403, 'กัน path traversal');
 const info = await call('/api/info');

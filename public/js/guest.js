@@ -264,12 +264,10 @@
   function renderFoot() {
     const f = $('foot');
     if (f) f.remove();
-    if (isHost) {
-      if (YJ.room !== 'HOME') $('app').append(el('div', { id: 'foot', class: 'foot' }, el('a', { href: YJ.roomPath + '/host', style: 'color:var(--muted)', text: 'ไปหน้าเปิดเพลงของเจ้าของห้อง →' })));
-      return;
-    }
-    if (!info.pinEnabled) return;
-    $('app').append(el('div', { id: 'foot', class: 'foot' }, el('button', { type: 'button', onclick: hostLogin }, 'ฉันเป็นเจ้าของห้อง (ใส่ PIN)')));
+    const extra = isHost && YJ.room !== 'HOME'
+      ? el('a', { href: YJ.roomPath + '/host', style: 'color:var(--muted)', text: 'ไปหน้าเปิดเพลงของเจ้าของห้อง →' })
+      : (!isHost && info.pinEnabled ? el('button', { type: 'button', onclick: hostLogin }, 'ฉันเป็นเจ้าของห้อง (ใส่ PIN)') : null);
+    $('app').append(el('div', { id: 'foot', class: 'foot' }, YJ.donateButton(), extra));
   }
   async function hostLogin() {
     const pin = prompt('ใส่ PIN เจ้าของห้อง');

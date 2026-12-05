@@ -71,7 +71,8 @@ const limits = {
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml',
-  '.png': 'image/png', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8',
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.ico': 'image/x-icon',
+  '.txt': 'text/plain; charset=utf-8',
 };
 
 function json(res, code, obj) {
@@ -313,7 +314,8 @@ function serveStatic(req, res, url) {
     const ext = path.extname(file).toLowerCase();
     res.writeHead(200, {
       'content-type': MIME[ext] || 'application/octet-stream',
-      'cache-control': ext === '.png' || rel.startsWith('/vendor/') ? 'public, max-age=86400' : 'no-cache',
+      'content-length': st.size,
+      'cache-control': ['.png', '.jpg', '.jpeg', '.ico', '.svg'].includes(ext) || rel.startsWith('/vendor/') ? 'public, max-age=86400' : 'no-cache',
       'x-content-type-options': 'nosniff',
       'referrer-policy': 'strict-origin-when-cross-origin', // YouTube embed ต้องการ referrer ที่บอก origin
       ...(PUBLIC_MODE ? { 'strict-transport-security': 'max-age=15552000' } : {}),

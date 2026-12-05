@@ -167,4 +167,47 @@
   };
 
   YJ.REACTIONS = ['🔥', '❤️', '👏', '🎉', '😂', '🕺'];
+
+  /* ---------- โดเนทกาแฟคนทำเว็บ ---------- */
+  const DONATE_MSG = 'เสียงเพลงขับเคลื่อนด้วยใจ... แต่คนทำเว็บขับเคลื่อนด้วยคาเฟอีน 😵‍💫☕️ ใครใจดีช่วยสมทบทุนค่ากาแฟได้นะงับ 🙏✨';
+
+  YJ.openDonate = function () {
+    if (document.getElementById('donateModal')) return;
+    const close = () => {
+      back.remove();
+      document.removeEventListener('keydown', onKey);
+    };
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    const closeBtn = YJ.el('button', { type: 'button', class: 'icon-btn donate-close', 'aria-label': 'ปิด', onclick: close }, YJ.icon('close', 18));
+    const mobile = /iP(hone|ad|od)|Android|Mobile/i.test(navigator.userAgent);
+    const back = YJ.el('div', {
+      id: 'donateModal', class: 'modal-back', role: 'presentation',
+      onclick: (e) => { if (e.target === back) close(); },
+    },
+      YJ.el('div', { class: 'modal donate-modal', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'donateMsg' },
+        YJ.el('div', { class: 'donate-head' }, closeBtn),
+        YJ.el('p', { id: 'donateMsg', class: 'donate-msg', text: DONATE_MSG }),
+        YJ.el('div', { class: 'donate-qr-wrap' },
+          YJ.el('img', { src: '/img/donate-qr.jpg', alt: 'QR โดเนท บอร์นทูบีท', width: '260', height: '296' })),
+        YJ.el('p', { class: 'donate-save-hint' + (mobile ? ' on' : ''), text: 'กดค้างที่รูปเพื่อบันทึก QR' })));
+    document.body.append(back);
+    document.addEventListener('keydown', onKey);
+    closeBtn.focus();
+  };
+
+  YJ.donateButton = function () {
+    return YJ.el('button', {
+      type: 'button', class: 'donate-link', 'aria-label': 'เลี้ยงกาแฟคนทำเว็บ',
+      onclick: (e) => { e.preventDefault(); YJ.openDonate(); },
+    }, '☕ เลี้ยงกาแฟคนทำเว็บ');
+  };
+
+  YJ.bindDonate = function () {
+    document.querySelectorAll('#donateBtn, [data-donate]').forEach((b) => {
+      if (b.dataset.donateBound) return;
+      b.dataset.donateBound = '1';
+      b.addEventListener('click', (e) => { e.preventDefault(); YJ.openDonate(); });
+    });
+  };
+  YJ.bindDonate();
 })();

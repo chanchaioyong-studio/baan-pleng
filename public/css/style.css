@@ -121,3 +121,24 @@ button { cursor: pointer; border: 0; background: none; }
 .empty { text-align: center; color: var(--muted); padding: 36px 16px; }
 .empty .big { font-size: 40px; margin-bottom: 6px; }
 a.btn { text-decoration: none; color: inherit; }
+
+/* โดเนท — ปุ่มเบา ๆ + การ์ด QR */
+.donate-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  color: var(--muted); font-size: 12.5px; padding: 6px 10px; border-radius: 99px;
+  background: none; border: 0; opacity: .78; transition: opacity .15s, color .15s, background .15s;
+}
+.donate-link:hover { opacity: 1; color: #ffd2b8; background: rgba(255, 255, 255, .04); }
+.donate-link:active { transform: scale(.97); }
+.donate-modal { text-align: center; padding-top: 8px; }
+.donate-modal .donate-head { display: flex; justify-content: flex-end; margin: -4px -4px 6px 0; }
+.donate-msg { margin: 0 4px 16px; color: var(--text) !important; font-size: 15.5px; line-height: 1.65; }
+.donate-qr-wrap {
+  background: #fff; border-radius: 18px; padding: 12px;
+  display: inline-block; max-width: 100%; box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+}
+.donate-qr-wrap img { width: 260px; max-width: 100%; height: auto; display: block; }
+.donate-save-hint { display: none; margin: 12px 0 0; font-size: 12.5px; color: var(--muted); }
+.donate-save-hint.on { display: block; }
+.host-page .donate-link { align-self: center; flex: none; margin-top: 2px; }
+.home-page .foot { display: flex; flex-direction: column; align-items: center; gap: 10px; }
